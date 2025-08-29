@@ -42,3 +42,4 @@ Open `http://localhost:8000`.
 ## Notes
 
 - Keep your Gemini key in `.env` on the server; do not expose it in the browser.
+# Document-Summarizer
