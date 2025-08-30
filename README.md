@@ -61,6 +61,10 @@ Document-Summarizer-main/
 <img width="1261" height="838" alt="Screenshot 2025-08-30 at 2 14 18 PM" src="https://github.com/user-attachments/assets/95700bc4-fedc-42fb-b3c2-6a21ef9fe164" />
 
 
+## Author
+   Anuj Yadav
+
+
 ## Notes
 
 - Keep your Gemini key in `.env` on the server; do not expose it in the browser.
