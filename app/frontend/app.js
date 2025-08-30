@@ -70,7 +70,7 @@ function summarize(text, level) {
 
   sentenceScores.sort((a, b) => b.score - a.score);
 
-  // Explicit targets by length for more predictable output
+  // Explicit targets by length
   let targetCount = 5;
   if (level === 'short') targetCount = 3;
   else if (level === 'medium') targetCount = 6;
@@ -113,14 +113,12 @@ function App() {
   const [files, setFiles] = useState([]);
   const [extractedText, setExtractedText] = useState('');
   const [summary, setSummary] = useState('');
-  const [length, setLength] = useState('medium');
-  const [sliderVal, setSliderVal] = useState(50); // 0 short, 50 medium, 100 long
+  const [length, setLength] = useState('medium'); // ✅ controlled by radio buttons
   const [activeTab, setActiveTab] = useState('summary');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState('');
   const [progress, setProgress] = useState(0);
   const [toast, setToast] = useState('');
-  // Gemini is now proxied via server; no UI key input
 
   const onFiles = useCallback((incoming) => {
     setFiles(incoming);
@@ -193,12 +191,6 @@ function App() {
     return resp.json();
   }
 
-  React.useEffect(() => {
-    if (sliderVal <= 33) setLength('short');
-    else if (sliderVal >= 67) setLength('long');
-    else setLength('medium');
-  }, [sliderVal]);
-
   const resetAll = () => {
     setFiles([]); setExtractedText(''); setSummary(''); setError(''); setActiveTab('summary');
   };
@@ -242,7 +234,6 @@ function App() {
         </div>
       </div>
 
- 
       <div className="card">
         <div ref={ref} className={"dropzone" + (isDragOver ? ' dragover' : '')} onClick={() => document.getElementById('fileInput').click()}>
           <div><strong>Upload PDFs or Images</strong></div>
@@ -250,26 +241,55 @@ function App() {
           <input id="fileInput" style={{ display: 'none' }} type="file" multiple accept=".pdf,image/*" onChange={handleFilePick} />
           {files.length ? <div style={{ marginTop: 10 }} className="muted">Selected: {fileList}</div> : null}
         </div>
+
+        {/* ✅ Summary Length Selection via Radio Buttons */}
         <div className="controls" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-          {/* Gemini key input removed; backend proxy handles API key */}
-          <div style={{ flex: 1 }}>
-            <div className="muted" style={{ marginBottom: 6, textAlign: 'center' }}>Summary Length</div>
-            <input className="slider" type="range" min="0" max="100" value={sliderVal} onChange={(e) => setSliderVal(Number(e.target.value))} />
-            <div className="muted" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-              <span>Short</span><span>Medium</span><span>Long</span>
+          <div style={{ flex: 1, textAlign: 'center' }}>
+            <div className="muted" style={{ marginBottom: 6 }}>Summary Length</div>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '20px' }}>
+              <label>
+                <input
+                  type="radio"
+                  name="summaryLength"
+                  value="short"
+                  checked={length === 'short'}
+                  onChange={() => setLength('short')}
+                /> Short
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="summaryLength"
+                  value="medium"
+                  checked={length === 'medium'}
+                  onChange={() => setLength('medium')}
+                /> Medium
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="summaryLength"
+                  value="long"
+                  checked={length === 'long'}
+                  onChange={() => setLength('long')}
+                /> Long
+              </label>
             </div>
           </div>
+
           <button className="primary action-btn" style={{ marginTop: 8 }} onClick={handleProcess} disabled={isProcessing || !files.length}>
             {isProcessing ? 'Upload & Summarize…' : 'Upload & Summarize'}
           </button>
           {error ? <div className="error">{error}</div> : null}
         </div>
+
         {isProcessing ? (
           <div style={{ marginTop: 12 }}>
             <div className="progress"><span style={{ width: progress + '%' }} /></div>
             <div className="muted" style={{ marginTop: 6, fontSize: 12 }}>Processing… {progress}%</div>
           </div>
         ) : null}
+
         {files.length ? (
           <div className="chiplist">
             {files.map((f, i) => (<span key={i} className="chip">{f.name}</span>))}
@@ -297,7 +317,6 @@ function App() {
           </div>
         </div>
       </div>
-      {/* Keywords section removed per user request */}
     </div>
   );
 }
