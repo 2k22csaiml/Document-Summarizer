@@ -1,6 +1,6 @@
-# Document Summary Assistant (Frontend + Gemini Proxy)
+# 📄 Document Summary Assistant
 
-A React (via CDN) web app that extracts text from PDFs (pdf.js) and images (Tesseract.js) and generates summaries. Optionally uses Gemini via a small Node proxy that keeps your API key server-side.
+A simple vanilla JavaScript web app (HTML/CSS/JS) that extracts text from PDFs (using pdf.js) and images (using Tesseract.js), then generates summaries with the Google Gemini API via a small Node.js + Express proxy (to keep your API key secure).
 
 ## Run with Node proxy (recommended)
 
