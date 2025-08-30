@@ -39,6 +39,18 @@ Open `http://localhost:8000`.
 - Length control (short/medium/long), key points, tabs, progress
 - Download summary as PDF
 
+
+## 📂 Project Structure
+Document-Summarizer-main/
+│── server.js               # Backend entry point
+│── package.json            # Project metadata & dependencies
+│── app/
+│   └── frontend/
+│       ├── index.html      # Frontend UI
+│       ├── app.js          # Frontend logic
+│       └── style.css       # Styles
+
+
 📸 Screenshots
 🔹 Upload & Summarize
 <img width="1428" height="838" alt="Screenshot 2025-08-30 at 2 12 51 PM" src="https://github.com/user-attachments/assets/631930f0-94ce-4ca2-8c06-474990db0b34" />
@@ -52,5 +64,5 @@ Open `http://localhost:8000`.
 ## Notes
 
 - Keep your Gemini key in `.env` on the server; do not expose it in the browser.
-# Document-Summarizer
+
 
