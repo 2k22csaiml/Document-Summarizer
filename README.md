@@ -39,7 +39,18 @@ Open `http://localhost:8000`.
 - Length control (short/medium/long), key points, tabs, progress
 - Download summary as PDF
 
+📸 Screenshots
+🔹 Upload & Summarize
+<img width="1428" height="838" alt="Screenshot 2025-08-30 at 2 12 51 PM" src="https://github.com/user-attachments/assets/631930f0-94ce-4ca2-8c06-474990db0b34" />
+🔹 Summary Output (Text + Key Points)
+<img width="1420" height="916" alt="Screenshot 2025-08-30 at 2 13 33 PM" src="https://github.com/user-attachments/assets/c7311bf0-ecfd-43e3-8da6-9760d6a68dd9" />
+
+🔹 Extracted Text & PDF Export
+<img width="1261" height="838" alt="Screenshot 2025-08-30 at 2 14 18 PM" src="https://github.com/user-attachments/assets/95700bc4-fedc-42fb-b3c2-6a21ef9fe164" />
+
+
 ## Notes
 
 - Keep your Gemini key in `.env` on the server; do not expose it in the browser.
 # Document-Summarizer
+
